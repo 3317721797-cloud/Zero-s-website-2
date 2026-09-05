@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言管理后台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- ===== 引用你的风格 CSS ===== -->
+    <link rel="stylesheet" href="ADMIN.css">
+</head>
+    
+</head>
+<body>
+    <div class="container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+
+        <div class="card">
+            <div class="card-header">
+                <span>📬 留言管理</span>
+                <div class="header-left">
+                    <span id="authStatus">未登录</span>
+                    <!-- ===== 登出按钮（默认隐藏，登录后显示） ===== -->
+                    <button id="logoutBtn" class="logout-btn" style="display:none;" onclick="adminLogout()">退出登录</button>
+                </div>
+            </div>
+
+            <!-- ===== 登录区域 ===== -->
+            <div id="loginArea" class="card-body">
+                <div class="login-box">
+                    <p class="text-center text-muted mb-4">登录查看留言</p>
+                    <div class="mb-3">
+                        <label class="form-label">邮箱</label>
+                        <input type="email" id="adminEmail" class="form-control" placeholder="管理员邮箱">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">密码</label>
+                        <input type="password" id="adminPassword" class="form-control" placeholder="密码" 
+                               onkeydown="if(event.key==='Enter') adminLogin()">
+                    </div>
+                    <button onclick="adminLogin()" class="btn btn-primary w-100">登 录</button>
+                    <div id="loginError" class="alert alert-danger mt-3" style="display:none;font-size:14px;"></div>
+                </div>
+            </div>
+
+            <!-- ===== 管理面板 ===== -->
+            <div id="dashboardArea" style="display:none;">
+                <div class="stats">
+                    <span id="stats">加载中...</span>
+                    <button class="refresh-btn" onclick="loadMessages()">🔄 刷新</button>
+                </div>
+                <div id="messageList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // ========== 配置 ==========
+        const supabaseUrl = 'https://bakpegdispyjtcyialab.supabase.co';
+        const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJha3BlZ2Rpc3B5anRjeWlhbGFiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2OTY3NzQsImV4cCI6MjEwMjI3Mjc3NH0.BeA5UAYOsPVsStM6-PdQKdWTzVO6tCo_CVOlCZvO1IE';
+        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+
+        // ========== DOM ==========
+        const loginArea = document.getElementById('loginArea');
+        const dashboardArea = document.getElementById('dashboardArea');
+        const messageList = document.getElementById('messageList');
+        const stats = document.getElementById('stats');
+        const loginError = document.getElementById('loginError');
+        const authStatus = document.getElementById('authStatus');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // ========== 检查登录状态 ==========
+        async function checkAuth() {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (session) {
+                loginArea.style.display = 'none';
+                dashboardArea.style.display = 'block';
+                authStatus.textContent = '✅ 已登录';
+                logoutBtn.style.display = 'inline-block'; // 显示登出按钮
+                loadMessages();
+            } else {
+                loginArea.style.display = 'block';
+                dashboardArea.style.display = 'none';
+                authStatus.textContent = '未登录';
+                logoutBtn.style.display = 'none'; // 隐藏登出按钮
+            }
+        }
+
+        // ========== 登录 ==========
+        async function adminLogin() {
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+
+            loginError.style.display = 'none';
+
+            if (!email || !password) {
+                loginError.textContent = '请填写邮箱和密码';
+                loginError.style.display = 'block';
+                return;
+            }
+
+            try {
+                const { data, error } = await supabaseClient.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+                if (error) throw error;
+                checkAuth();
+            } catch (error) {
+                loginError.textContent = '登录失败：' + error.message;
+                loginError.style.display = 'block';
+            }
+        }
+
+        // ========== 退出 ==========
+        async function adminLogout() {
+            if (confirm('确定要退出登录吗？')) {
+                await supabaseClient.auth.signOut();
+                checkAuth();
+            }
+        }
+
+        // ========== 加载留言 ==========
+        async function loadMessages() {
+            messageList.innerHTML = '<div style="text-align:center;color:#555;padding:40px;">加载中...</div>';
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('messages')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                stats.textContent = `📊 共 ${data.length} 条留言`;
+
+                if (data.length === 0) {
+                    messageList.innerHTML = '<div class="empty-msg">📭 暂无留言</div>';
+                    return;
+                }
+
+                messageList.innerHTML = data.map(msg => `
+                        <div class="message-item">
+                            <div>
+                                <span class="message-username">${escapeHtml(msg.username || '匿名')}</span>
+                                <span class="badge-private">${msg.is_private ? '🔒 私密' : '公开'}</span>
+                            </div>
+                            <div class="message-content">${escapeHtml(msg.content)}</div>
+                            <div class="message-meta">📅 ${new Date(msg.created_at).toLocaleString('zh-CN')}</div>
+                        </div>
+                    `).join('');
+
+            } catch (error) {
+                console.error('加载失败:', error);
+                messageList.innerHTML = '<div class="alert alert-danger m-3">加载失败，请刷新重试</div>';
+            }
+        }
+
+        // ========== 防 XSS ==========
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ========== 暴露给 HTML ==========
+        window.adminLogin = adminLogin;
+        window.adminLogout = adminLogout;
+        window.loadMessages = loadMessages;
+
+        // ========== 启动 ==========
+        checkAuth();
+    </script>
+</body>
+</html>
