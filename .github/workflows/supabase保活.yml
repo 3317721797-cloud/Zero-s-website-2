@@ -1,0 +1,26 @@
+# ========== Supabase 保活任务 ==========
+# 每隔 12 小时自动 Ping 一次 Supabase，防止数据库被暂停
+
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # 每天 6:00 和 18:00 运行（UTC时间）
+    # 北京时间对应 14:00 和 2:00
+    - cron: '0 6,18 * * *'
+  workflow_dispatch: # 允许手动触发
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 发送保活请求
+        run: |
+          curl -X GET \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/?apikey=${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Content-Type: application/json"
+      
+      - name: 打印结果
+        run: echo "✅ Supabase 保活请求已发送"
