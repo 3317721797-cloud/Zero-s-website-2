@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>CZ EDM Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 本地样式表 -->
+  <link rel="stylesheet" href="EDM.css">
+
+  <!-- 本地 favicon（替换为你的绝对路径） -->
+  <link rel="icon" type="image/png" href="../../img/EDM Studio.jpg">
+  <!-- =========================
+         开场 Logo
+    ========================== -->
+
+    <div id="intro">
+        <img src="../../img/EDM StudioPNG LOGO.png" alt="Logo">
+    </div>
+</head>
+ 
+<body>
+
+<header>
+
+  <!-- 左侧 LOGO 区域：点击返回总站 -->
+  <a href="../../index.html" class="logo-link">
+    <div class="logo-icon">
+      <!-- 替换为你的本地 LOGO 绝对路径 -->
+      <img src="../../img/CZLOGO小.png" alt="CZ Logo">
+    </div>
+    <span class="logo-text">CZ Studio</span>
+  </a>
+
+  <!-- 汉堡菜单按钮（内联 SVG，无外部依赖） -->
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </div>
+
+  <!-- 导航菜单 -->
+  <nav id="navMenu">
+    <a href="#home">首页</a>
+    <a href="#sets">SETS</a>
+    <a href="#edm-zone">EDM专栏</a>
+    <a href="#works">作品</a>
+    <a href="#comments">留言</a>
+    <!-- 返回总站：替换为你总站的绝对路径 -->
+    <a href="../../index.html" class="nav-total">回到CZ Studio</a>
+  </nav>
+</header>
+
+<!-- ================= 首页：左文字 + 右轮播 ================= -->
+<section id="home" class="hero-split">
+  <div class="hero-split-inner">
+
+    <!-- 左侧文字区（独立显示） -->
+    <div class="hero-text">
+      <h1>EDM Studio</h1>
+      <p class="hero-sub">Zero Live Set 即将到来</p>
+      <p class="hero-desc">
+        可是碟机真的很贵。
+      </p>
+      <!-- <div class="hero-actions">
+        <a href="#works" class="hero-btn primary">听作品</a>
+        <a href="#edm-zone" class="hero-btn outline">进专栏</a>
+      </div> -->
+    </div>
+
+    <!-- 右侧轮播区（独立模块） -->
+    <div class="hero-carousel">
+      <div class="carousel-container">
+        <!-- 轮播图 1：替换为你的绝对路径 -->
+        <div class="carousel-slide active" style="background-image: url('../../img/CZEDM\ LOGO.jpg');"></div>
+        <!-- 轮播图 2 -->
+        <div class="carousel-slide" style="background-image: url('https://你的绝对路径/album1.jpg');"></div>
+        <!-- 轮播图 3 -->
+        <div class="carousel-slide" style="background-image: url('https://你的绝对路径/set2.jpg');"></div>
+
+        <div class="carousel-dots">
+          <span class="dot active" onclick="currentSlide(0)"></span>
+          <span class="dot" onclick="currentSlide(1)"></span>
+          <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= EDM 专栏区 ================= -->
+<section id="edm-zone" class="edm-zone">
+  <div class="zone-content">
+    <h2>EDM 专属分区</h2>
+    <p>首先你他妈要分清DJ是一个职业还是一首歌曲</p>
+    
+    <!-- 跳转地址换成你的专栏页面绝对路径 -->
+    <a href="#" class="edm-button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+      进入专栏
+    </a>
+  </div>
+</section>
+
+<!-- ================= 作品展示网格 ================= -->
+<section id="works" class="works-section">
+  <h2>作品</h2>
+  <p class="section-subtitle">点击图片查看详情</p>
+  <div class="works-grid">
+
+    <!-- 作品 1：img 换成绝对路径，href 换成详情页绝对路径 -->
+    <a href="javascript:void(0)" class="work-card">
+      <img src="../../img/Zero Live Set1.png" alt="作品1">
+      <div class="work-overlay">
+        <h3>Zero Live Set 1</h3>
+        <p>即将到来</p>
+      </div>
+    </a>
+
+    <!-- 作品 2 -->
+    <a href="javascript:void(0)" class="work-card">
+      <img src="#" alt="作品2">
+      <div class="work-overlay">
+        <h3>即将到来</h3>
+        <p>---?---</p>
+      </div>
+    </a>
+
+    <!-- 作品 3 -->
+    <a href="javascript:void(0)" class="work-card">
+      <img src="#" alt="作品3">
+      <div class="work-overlay">
+        <h3>即将到来</h3>
+        <p>---?---</p>
+      </div>
+    </a>
+
+    <!-- 作品 4 -->
+    <a href="javascript:void(0)" class="work-card">
+      <img src="#" alt="作品4">
+      <div class="work-overlay">
+        <h3>即将到来</h3>
+        <p>---?---</p>
+      </div>
+    </a>
+
+  </div>
+  <div class="more-works">
+    <!-- 全部作品页绝对路径 -->
+    <a href="#" class="outline-button">查看全部作品</a>
+  </div>
+</section>
+
+<!-- ================= 留言区 ================= -->
+<section id="comments" class="comments-section">
+  <div class="comments-header">
+    <h2>留言板</h2>
+    <!-- 完整评论区绝对路径 -->
+    <a href="javascript:void(0)" class="comment-link-button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        <circle cx="8.5" cy="12" r="1" fill="currentColor"/>
+        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+        <circle cx="15.5" cy="12" r="1" fill="currentColor"/>
+      </svg>
+      正在开发
+    </a>
+  </div>
+
+  <!-- 评论区未完工 -->
+  <div class="comment-preview-list">
+
+    <!-- <div class="comment-item">
+      <div class="comment-avatar">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="10" r="3"/>
+          <path d="M6.5 19a6.5 6.5 0 0 1 11 0"/>
+        </svg>
+      </div>
+      <div class="comment-body">
+        <div class="comment-meta"><span class="user">BeatMaker99</span> <span class="date">2026-03-12</span></div>
+        <p>你的 Set 太炸了！求歌单！</p>
+      </div>
+    </div> -->
+
+    <!-- <div class="comment-item">
+      <div class="comment-avatar">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="10" r="3"/>
+          <path d="M6.5 19a6.5 6.5 0 0 1 11 0"/>
+        </svg>
+      </div>
+      <div class="comment-body">
+        <div class="comment-meta"><span class="user">EDM_Lover</span> <span class="date">2026-03-10</span></div>
+        <p>作品 Neon Skyline 循环一整天，太棒了。</p>
+      </div>
+    </div> -->
+
+    <!-- <div class="comment-item">
+      <div class="comment-avatar">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="10" r="3"/>
+          <path d="M6.5 19a6.5 6.5 0 0 1 11 0"/>
+        </svg>
+      </div>
+      <div class="comment-body">
+        <div class="comment-meta"><span class="user">DJ_Zero</span> <span class="date">2026-03-08</span></div>
+        <p>期待下一场 Live！</p>
+      </div>
+    </div> -->
+
+  </div>
+
+  <div class="comment-cta">
+    <p>想要留言？前往完整评论区参与讨论</p>
+    <!-- 完整评论区绝对路径 -->
+    <a href="javascript:void(0)" class="primary-button">正在开发</a>
+  </div>
+</section>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="footer-content">
+    <p>© 2026 CZ Studio All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- 返回顶部按钮（内联 SVG） -->
+<button id="backToTop" class="back-to-top" onclick="scrollToTop()" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+       stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="19" x2="12" y2="5"/>
+    <polyline points="5 12 12 5 19 12"/>
+  </svg>
+</button>
+
+<!-- 本地脚本 -->
+<script src="EDM.js"></script>
+</body>
+</html>

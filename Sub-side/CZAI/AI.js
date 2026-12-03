@@ -12,7 +12,7 @@
 const AI_CONFIG = {
 
     apiKey:
-        "sk-c28411441b934531820821863a45ce94",
+        "",
 
     model:
         "deepseek-chat",
@@ -308,7 +308,7 @@ async function sendMessage() {
     ) {
 
         alert(
-            "管理员还没有配置 DeepSeek API Key。"
+            "Zerai AI目前暂时禁用"
         );
 
         return;
