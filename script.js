@@ -458,6 +458,15 @@ document.addEventListener("keydown", function (e) {
     password2Input.addEventListener("input", updatePasswordMatch);
   }
 
+  if (passwordInput) {
+    passwordInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (password2Input) password2Input.focus();
+      }
+    });
+  }
+
   function openModal(e) {
     if (e) e.preventDefault();
     openModalEl("registerModal");
