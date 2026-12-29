@@ -306,6 +306,8 @@ document.addEventListener("keydown", function (e) {
   const submitBtn = document.getElementById("registerSubmit");
   const successEl = document.getElementById("registerSuccess");
   const successText = document.getElementById("registerSuccessText");
+  const usernameInput = document.getElementById("regUsername");
+  const accountInput = document.getElementById("regAccount");
 
   // 头像相关
   const avatarInput = document.getElementById("regAvatar");
@@ -458,14 +460,20 @@ document.addEventListener("keydown", function (e) {
     password2Input.addEventListener("input", updatePasswordMatch);
   }
 
-  if (passwordInput) {
-    passwordInput.addEventListener("keydown", function (e) {
+  function enterToNext(input, nextInput) {
+    if (!input) return;
+    input.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         e.preventDefault();
-        if (password2Input) password2Input.focus();
+        if (nextInput) nextInput.focus();
       }
     });
   }
+
+  enterToNext(usernameInput, accountInput);
+  enterToNext(accountInput, passwordInput);
+  enterToNext(passwordInput, password2Input);
+  enterToNext(password2Input, null);
 
   function openModal(e) {
     if (e) e.preventDefault();
@@ -513,8 +521,8 @@ document.addEventListener("keydown", function (e) {
     e.preventDefault();
     errorEl.textContent = "";
 
-    const username = document.getElementById("regUsername").value.trim();
-    const account = document.getElementById("regAccount").value.trim().toLowerCase();
+    const username = usernameInput.value.trim();
+    const account = accountInput.value.trim().toLowerCase();
     const email = document.getElementById("regEmail").value.trim();
     const password = passwordInput.value;
     const password2 = password2Input.value;
