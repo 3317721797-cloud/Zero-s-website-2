@@ -331,8 +331,8 @@ document.addEventListener("keydown", function (e) {
       if (!file) return;
 
       // 校验图片类型
-      if (!file.type.startsWith("image/")) {
-        errorEl.textContent = "请选择图片文件作为头像";
+      if (!/^image\/(png|jpe?g|webp|gif)$/.test(file.type)) {
+        errorEl.textContent = "头像只支持 png、jpg、webp、gif";
         resetAvatar();
         return;
       }
@@ -345,12 +345,77 @@ document.addEventListener("keydown", function (e) {
 
       const reader = new FileReader();
       reader.onload = function (evt) {
-        avatarData = evt.target.result;
-        errorEl.textContent = "";
-        avatarPreview.innerHTML =
-          '<img src="' + avatarData + '" alt="头像预览">';
+        const original = evt.target.result;
+
+        if (original.length <= 90000) {
+          showAvatar(original);
+          return;
+        }
+
+        compressAvatar(original)
+          .then(function (compressed) {
+            if (compressed.length > 90000) {
+              errorEl.textContent = "图片处理后仍然太大，请换一张";
+              resetAvatar();
+              return;
+            }
+            showAvatar(compressed);
+          })
+          .catch(function () {
+            errorEl.textContent = "图片处理失败，请换一张";
+            resetAvatar();
+          });
       };
       reader.readAsDataURL(file);
+    });
+  }
+
+  function showAvatar(dataUrl) {
+    avatarData = dataUrl;
+    errorEl.textContent = "";
+    avatarPreview.innerHTML = '<img src="' + dataUrl + '" alt="头像预览">';
+  }
+
+  function compressAvatar(dataUrl) {
+    return new Promise(function (resolve, reject) {
+      const img = new Image();
+
+      img.onload = function () {
+        const maxSize = 256;
+        let width = img.width;
+        let height = img.height;
+
+        if (width > height) {
+          if (width > maxSize) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          }
+        } else if (height > maxSize) {
+          width = Math.round((width * maxSize) / height);
+          height = maxSize;
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("canvas"));
+          return;
+        }
+
+        ctx.fillStyle = "#0f1728";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.8));
+      };
+
+      img.onerror = function () {
+        reject(new Error("image"));
+      };
+
+      img.src = dataUrl;
     });
   }
 
