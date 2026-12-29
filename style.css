@@ -242,3 +242,246 @@ footer {
   }
 }
 
+/* ===== 注册悬浮窗口 ===== */
+.register-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.register-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.register-box {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(160deg, #0f1728, #0a0f1c);
+  border: 1px solid rgba(77, 163, 255, 0.25);
+  border-radius: 16px;
+  padding: 32px 28px 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(77, 163, 255, 0.08);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.3s ease;
+}
+
+.register-modal.active .register-box {
+  transform: translateY(0) scale(1);
+}
+
+.register-box h2 {
+  color: #4da3ff;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.register-sub {
+  color: #8a94a6;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.register-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: #8a94a6;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.register-close:hover {
+  color: #4da3ff;
+}
+
+/* ===== 新增：头像上传区域 ===== */
+.register-avatar-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.avatar-preview {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px dashed rgba(77, 163, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  position: relative;
+}
+
+.avatar-preview:hover {
+  border-color: #4da3ff;
+  box-shadow: 0 0 0 4px rgba(77, 163, 255, 0.12);
+}
+
+.avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-placeholder {
+  font-size: 32px;
+  color: #4da3ff;
+  line-height: 1;
+  user-select: none;
+}
+
+.avatar-label {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #8a94a6;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.avatar-label:hover {
+  color: #4da3ff;
+}
+
+/* ===== 原有字段样式 ===== */
+.register-field {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.register-field label {
+  display: block;
+  font-size: 13px;
+  color: #b8c2d6;
+  margin-bottom: 6px;
+}
+
+.register-field input {
+  width: 100%;
+  padding: 11px 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.register-field input::placeholder {
+  color: #5a6478;
+}
+
+.register-field input:focus {
+  border-color: #4da3ff;
+  box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.15);
+}
+
+.register-field input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.register-error {
+  min-height: 18px;
+  font-size: 12px;
+  color: #ff6b6b;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.register-submit {
+  width: 100%;
+  padding: 12px;
+  background: #4da3ff;
+  border: none;
+  border-radius: 8px;
+  color: #05080f;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.15s;
+}
+
+.register-submit:hover {
+  background: #6bb3ff;
+}
+
+.register-submit:active {
+  transform: scale(0.98);
+}
+
+.register-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 注册成功提示 */
+.register-success {
+  text-align: center;
+  padding: 12px 0 4px;
+}
+
+.register-success .check {
+  font-size: 42px;
+  color: #4da3ff;
+  margin-bottom: 10px;
+}
+
+.register-success p {
+  color: #b8c2d6;
+  font-size: 14px;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .register-box {
+    padding: 26px 20px 22px;
+    border-radius: 14px;
+  }
+
+  .register-box h2 {
+    font-size: 21px;
+  }
+
+  .register-field input {
+    font-size: 16px; /* 防止 iOS 聚焦时自动放大 */
+    padding: 12px;
+  }
+
+  .register-submit {
+    padding: 13px;
+    font-size: 16px;
+  }
+
+  /* 移动端头像稍小一点 */
+  .avatar-preview {
+    width: 76px;
+    height: 76px;
+  }
+
+  .avatar-placeholder {
+    font-size: 28px;
+  }
+}
+

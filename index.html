@@ -1,12 +1,11 @@
-<!<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh">
 <head>
   <meta charset="UTF-8">
   <title>CZ Studio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/jpg" href="img\CZ Studio.jpg"
-  
+  <link rel="icon" type="image/jpg" href="img\CZ Studio.jpg">
 </head>
 <body>
 
@@ -20,7 +19,7 @@
     <a href="#">关于我们</a >
     <a href="Sub-side\CZAI\AI.html">CZ AI</a >
     <a href="Sub-side\ADMIN Webside\ADMIN.html">管理员界面</a >
-    <a href="#"></a >
+    <a href="#" id="openRegisterNav">成为CZer</a >
   </nav>
 </header>
 
@@ -75,9 +74,11 @@
   <h2>About CZ</h2>
   <div class="cards">
 
-    <a href="#" class="card">
+    <a href="#" class="card" id="openRegisterCard">
       <!-- <img src="#"> -->
-      <div class="overlay"><h3>先等等</h3></div>
+      <div class="overlay"><h3>成为CZer</h3>
+        <p>加入我们，谈天说地</p>
+      </div>
     </a >
 
     <a href="#" class="card">
@@ -96,6 +97,51 @@
 <footer>
   <p>© 2026 CZ Studio. All Rights Reserved.</p > 
 </footer>
+
+<!-- 注册悬浮窗口 -->
+<div class="register-modal" id="registerModal">
+  <div class="register-box">
+    <button class="register-close" id="registerClose" aria-label="关闭">×</button>
+
+    <h2>成为 CZer</h2>
+    <p class="register-sub">加入 CZ Studio，谈天说地</p>
+
+    <form id="registerForm" novalidate>
+      <!-- 头像上传 -->
+      <div class="register-avatar-upload">
+        <div class="avatar-preview" id="avatarPreview">
+          <span class="avatar-placeholder">＋</span>
+        </div>
+        <label for="regAvatar" class="avatar-label">选择头像</label>
+        <input type="file" id="regAvatar" name="avatar" accept="image/*" hidden>
+      </div>
+
+      <div class="register-field">
+        <label for="regUsername">用户名</label>
+        <input type="text" id="regUsername" name="username" placeholder="“你叫什么？”“我没叫啊”" autocomplete="username" required>
+      </div>
+
+      <div class="register-field">
+        <label for="regAccount">账号</label>
+        <input type="text" id="regAccount" name="account" placeholder="用于登录的唯一账号" autocomplete="username" required>
+      </div>
+
+      <div class="register-field">
+        <label for="regEmail">邮箱</label>
+        <input type="email" id="regEmail" name="email" placeholder="邮箱功能尚未开发完成" autocomplete="email" required disabled>
+      </div>
+
+      <div class="register-field">
+        <label for="regPassword">密码</label>
+        <input type="password" id="regPassword" name="password" placeholder="至少 6 位" autocomplete="new-password" required>
+      </div>
+
+      <p class="register-error" id="registerError"></p>
+
+      <button type="submit" class="register-submit" id="registerSubmit">注册，成为 CZer</button>
+    </form>
+  </div>
+</div>
 
 <!-- ！！！汉堡菜单JS！！！ -->
 <script src="script.js"></script>  
