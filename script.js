@@ -539,7 +539,7 @@ document.addEventListener("keydown", function (e) {
     submitBtn.textContent = "注册中...";
 
     try {
-      const data = await apiRequest("/auth/register", {
+      await apiRequest("/auth/register", {
         method: "POST",
         body: JSON.stringify({
           username: username,
@@ -550,27 +550,31 @@ document.addEventListener("keydown", function (e) {
         })
       });
 
-      // 注册后自动登录
-      let autoLoggedIn = false;
-      try {
-        const loginData = await apiRequest("/auth/login", {
-          method: "POST",
-          body: JSON.stringify({ account: account, password: password })
-        });
-        Auth.set(loginData.token, loginData.user);
-        autoLoggedIn = true;
-      } catch (loginError) {
-      }
-
       if (successEl && successText) {
         form.style.display = "none";
         successEl.style.display = "block";
-        successText.textContent = autoLoggedIn
-          ? "注册成功，已自动登录"
-          : "注册成功，请用账号 " + data.user.account + " 登录";
+        successText.textContent = "注册成功，请登录";
       }
+      form.reset();
 
-      setTimeout(closeModal, 2200);
+      setTimeout(function () {
+        if (!modal.classList.contains("active")) return;
+
+        if (window.openLoginModal) {
+          window.openLoginModal();
+
+          const loginAccount = document.getElementById("loginAccount");
+          const loginPassword = document.getElementById("loginPassword");
+          if (loginAccount) loginAccount.value = account;
+          if (loginPassword) {
+            setTimeout(function () {
+              loginPassword.focus();
+            }, 200);
+          }
+        } else {
+          closeModal();
+        }
+      }, 1500);
     } catch (error) {
       errorEl.textContent = error.message || "网络连接失败，请稍后重试";
     } finally {
