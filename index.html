@@ -104,6 +104,7 @@
   <p>© 2026 CZ Studio. All Rights Reserved.</p > 
 </footer>
 
+
 <!-- 注册悬浮窗口 -->
 <div class="register-modal" id="registerModal">
   <div class="register-box">
@@ -132,42 +133,70 @@
         <input type="text" id="regAccount" name="account" placeholder="用于登录的唯一账号" autocomplete="username" enterkeyhint="next" required>
       </div>
 
+      <!-- 邮箱 -->
       <div class="register-field">
         <label for="regEmail">邮箱</label>
-        <input type="email" id="regEmail" name="email" placeholder="邮箱功能尚未开发完成" autocomplete="email" required disabled>
+        <input type="email" id="regEmail" name="email" placeholder="请输入你的 QQ 邮箱" autocomplete="email" required>
+      </div>
+
+      <!-- 邮箱验证码 -->
+      <div class="register-field">
+        <label for="regCode">邮箱验证码</label>
+        <div class="password-wrap">
+          <input
+            type="text"
+            id="regCode"
+            name="code"
+            placeholder="请输入 6 位验证码"
+            inputmode="numeric"
+            maxlength="6"
+            autocomplete="one-time-code"
+            required
+          >
+          <button
+            type="button"
+            class="password-toggle"
+            id="sendCodeBtn"
+            style="width:auto; min-width:105px; padding:0 12px; white-space:nowrap; font-size:13px;"
+          >发送验证码</button>
+        </div>
       </div>
 
       <div class="register-field">
         <label for="regPassword">密码</label>
         <div class="password-wrap">
-          <input type="password" id="regPassword" name="password" placeholder="至少 8 位" autocomplete="new-password" enterkeyhint="next" required>
-          <button type="button" class="password-toggle" tabindex="-1" data-target="regPassword" aria-label="显示密码"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-          <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
-            <line x1="1" y1="1" x2="23" y2="23"/>
-          </svg></button>
+          <input type="password" id="regPassword" name="password" placeholder="至少 8 位" autocomplete="new-password" required>
+          <button type="button" class="password-toggle" data-target="regPassword" aria-label="显示密码">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
         </div>
       </div>
 
       <div class="register-field">
         <label for="regPassword2">确认密码 <span class="password-match" id="passwordMatch" aria-live="polite"></span></label>
         <div class="password-wrap">
-          <input type="password" id="regPassword2" name="password_confirm" placeholder="再输入一次密码" autocomplete="new-password" enterkeyhint="done" required>
-          <button type="button" class="password-toggle" tabindex="-1" data-target="regPassword2" aria-label="显示密码"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-          <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
-            <line x1="1" y1="1" x2="23" y2="23"/>
-          </svg></button>
+          <input type="password" id="regPassword2" name="password_confirm" placeholder="再输入一次密码" autocomplete="new-password" required>
+          <button type="button" class="password-toggle" data-target="regPassword2" aria-label="显示密码">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7s-4 7-11 7a10.07 10.07 0 0 1-5.94-2.06"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -203,16 +232,18 @@
         <label for="loginPassword">密码</label>
         <div class="password-wrap">
           <input type="password" id="loginPassword" name="password" placeholder="密码" autocomplete="current-password" required>
-          <button type="button" class="password-toggle" tabindex="-1" data-target="loginPassword" aria-label="显示密码"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-          <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
-            <line x1="1" y1="1" x2="23" y2="23"/>
-          </svg></button>
+          <button type="button" class="password-toggle" data-target="loginPassword" aria-label="显示密码">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7s-4 7-11 7a10.07 10.07 0 0 1-5.94-2.06"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -224,6 +255,7 @@
     </form>
   </div>
 </div>
+
 
 <!-- ！！！汉堡菜单JS！！！ -->
 <script src="script.js"></script>  

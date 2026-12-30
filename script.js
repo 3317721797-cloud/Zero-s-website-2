@@ -297,6 +297,7 @@ document.addEventListener("keydown", function (e) {
   }
 })();
 
+
 // ===== 注册悬浮窗口 =====
 (function () {
   const modal = document.getElementById("registerModal");
@@ -312,10 +313,20 @@ document.addEventListener("keydown", function (e) {
   // 头像相关
   const avatarInput = document.getElementById("regAvatar");
   const avatarPreview = document.getElementById("avatarPreview");
+
+  // 密码相关
   const passwordInput = document.getElementById("regPassword");
   const password2Input = document.getElementById("regPassword2");
   const passwordMatch = document.getElementById("passwordMatch");
+
+  // 邮箱验证码相关
+  const emailInput = document.getElementById("regEmail");
+  const codeInput = document.getElementById("regCode");
+  const sendCodeBtn = document.getElementById("sendCodeBtn");
+
   let avatarData = null;
+  let countdownTimer = null;
+  let countdownRemaining = 0;
 
   if (!modal || !form) return;
 
@@ -323,7 +334,6 @@ document.addEventListener("keydown", function (e) {
   function initAvatar() {
     if (!avatarInput || !avatarPreview) return;
 
-    // 点击预览框也触发文件选择
     avatarPreview.addEventListener("click", function () {
       avatarInput.click();
     });
@@ -332,7 +342,6 @@ document.addEventListener("keydown", function (e) {
       const file = avatarInput.files && avatarInput.files[0];
       if (!file) return;
 
-      // 校验图片类型
       if (!/^image\/(png|jpe?g|webp|gif)$/.test(file.type)) {
         errorEl.textContent = "头像只支持 png、jpg、webp、gif";
         resetAvatar();
@@ -346,6 +355,7 @@ document.addEventListener("keydown", function (e) {
       }
 
       const reader = new FileReader();
+
       reader.onload = function (evt) {
         const original = evt.target.result;
 
@@ -361,6 +371,7 @@ document.addEventListener("keydown", function (e) {
               resetAvatar();
               return;
             }
+
             showAvatar(compressed);
           })
           .catch(function () {
@@ -368,6 +379,7 @@ document.addEventListener("keydown", function (e) {
             resetAvatar();
           });
       };
+
       reader.readAsDataURL(file);
     });
   }
@@ -402,6 +414,7 @@ document.addEventListener("keydown", function (e) {
         canvas.height = height;
 
         const ctx = canvas.getContext("2d");
+
         if (!ctx) {
           reject(new Error("canvas"));
           return;
@@ -410,6 +423,7 @@ document.addEventListener("keydown", function (e) {
         ctx.fillStyle = "#0f1728";
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
+
         resolve(canvas.toDataURL("image/jpeg", 0.8));
       };
 
@@ -421,17 +435,21 @@ document.addEventListener("keydown", function (e) {
     });
   }
 
-  // 重置头像预览
   function resetAvatar() {
     avatarData = null;
+
     if (!avatarPreview) return;
+
     avatarPreview.innerHTML = '<span class="avatar-placeholder">＋</span>';
-    if (avatarInput) avatarInput.value = "";
+
+    if (avatarInput) {
+      avatarInput.value = "";
+    }
   }
 
-  // 头像模块初始化
   initAvatar();
 
+  // ===== 密码确认 =====
   function updatePasswordMatch() {
     if (!passwordInput || !password2Input || !passwordMatch) return;
 
@@ -456,38 +474,129 @@ document.addEventListener("keydown", function (e) {
   if (passwordInput) {
     passwordInput.addEventListener("input", updatePasswordMatch);
   }
+
   if (password2Input) {
     password2Input.addEventListener("input", updatePasswordMatch);
   }
 
-  function enterToNext(input, nextInput) {
-    if (!input) return;
-    input.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        if (nextInput) nextInput.focus();
+  // ===== 验证码输入限制 =====
+  if (codeInput) {
+    codeInput.addEventListener("input", function () {
+      codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6);
+    });
+  }
+
+  // ===== 验证邮箱格式 =====
+  function validEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
+      email.length <= 255;
+  }
+
+  // ===== 验证码倒计时 =====
+  function startCountdown(seconds) {
+    if (!sendCodeBtn) return;
+
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+    }
+
+    countdownRemaining = seconds;
+    sendCodeBtn.disabled = true;
+    sendCodeBtn.textContent = "重新发送 (" + countdownRemaining + "s)";
+
+    countdownTimer = setInterval(function () {
+      countdownRemaining--;
+
+      if (countdownRemaining <= 0) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        countdownRemaining = 0;
+
+        sendCodeBtn.disabled = false;
+        sendCodeBtn.textContent = "发送验证码";
+        return;
+      }
+
+      sendCodeBtn.textContent = "重新发送 (" + countdownRemaining + "s)";
+    }, 1000);
+  }
+
+  // ===== 发送邮箱验证码 =====
+  if (sendCodeBtn) {
+    sendCodeBtn.addEventListener("click", async function () {
+      errorEl.textContent = "";
+
+      const email = emailInput.value.trim().toLowerCase();
+
+      if (!email) {
+        errorEl.textContent = "请先输入邮箱地址";
+        emailInput.focus();
+        return;
+      }
+
+      if (!validEmail(email)) {
+        errorEl.textContent = "请输入正确的邮箱地址";
+        emailInput.focus();
+        return;
+      }
+
+      if (countdownRemaining > 0) {
+        return;
+      }
+
+      sendCodeBtn.disabled = true;
+      sendCodeBtn.textContent = "发送中...";
+
+      try {
+        const data = await apiRequest("/auth/send-code", {
+          method: "POST",
+          body: JSON.stringify({
+            email: email
+          })
+        });
+
+        errorEl.textContent = "";
+        startCountdown(60);
+
+        console.log("验证码发送成功");
+
+      } catch (error) {
+        errorEl.textContent = error.message || "验证码发送失败";
+
+        sendCodeBtn.disabled = false;
+        sendCodeBtn.textContent = "发送验证码";
       }
     });
   }
 
-  enterToNext(usernameInput, accountInput);
-  enterToNext(accountInput, passwordInput);
-  enterToNext(passwordInput, password2Input);
-  enterToNext(password2Input, null);
-
+  // ===== 打开注册窗口 =====
   function openModal(e) {
     if (e) e.preventDefault();
+
     openModalEl("registerModal");
 
     form.reset();
     resetPasswordToggles(modal);
     updatePasswordMatch();
+
     form.style.display = "";
-    if (successEl) successEl.style.display = "none";
+
+    if (successEl) {
+      successEl.style.display = "none";
+    }
+
     errorEl.textContent = "";
+
     submitBtn.disabled = false;
     submitBtn.textContent = "注册，成为 CZer";
+
     resetAvatar();
+
+    // 如果验证码倒计时还没结束，继续显示倒计时
+    if (sendCodeBtn && countdownRemaining > 0) {
+      sendCodeBtn.disabled = true;
+      sendCodeBtn.textContent = "重新发送 (" + countdownRemaining + "s)";
+    }
   }
 
   function closeModal() {
@@ -496,34 +605,45 @@ document.addEventListener("keydown", function (e) {
 
   window.openRegisterModal = openModal;
 
-  // 触发按钮
+  // ===== 触发按钮 =====
   const openNav = document.getElementById("openRegisterNav");
   const openCard = document.getElementById("openRegisterCard");
+
   if (openNav) openNav.addEventListener("click", openModal);
   if (openCard) openCard.addEventListener("click", openModal);
 
-  // 关闭
-  closeBtn.addEventListener("click", closeModal);
+  // ===== 关闭窗口 =====
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeModal);
+  }
+
   modal.addEventListener("click", function (e) {
     if (e.target === modal) closeModal();
   });
 
+  // ===== 切换登录窗口 =====
   const switchToLogin = document.getElementById("switchToLogin");
+
   if (switchToLogin) {
     switchToLogin.addEventListener("click", function (e) {
       e.preventDefault();
-      if (window.openLoginModal) window.openLoginModal();
+
+      if (window.openLoginModal) {
+        window.openLoginModal();
+      }
     });
   }
 
-  // 表单校验 + 真实注册请求
+  // ===== 表单提交注册 =====
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     errorEl.textContent = "";
 
-    const username = usernameInput.value.trim();
-    const account = accountInput.value.trim().toLowerCase();
-    const email = document.getElementById("regEmail").value.trim();
+    const username = document.getElementById("regUsername").value.trim();
+    const account = document.getElementById("regAccount").value.trim().toLowerCase();
+    const email = emailInput.value.trim().toLowerCase();
+    const code = codeInput.value.trim();
+
     const password = passwordInput.value;
     const password2 = password2Input.value;
 
@@ -534,6 +654,16 @@ document.addEventListener("keydown", function (e) {
 
     if (!/^[a-z0-9_]{3,30}$/.test(account)) {
       errorEl.textContent = "账号必须为 3-30 位小写英文、数字或下划线";
+      return;
+    }
+
+    if (!validEmail(email)) {
+      errorEl.textContent = "请输入正确的邮箱地址";
+      return;
+    }
+
+    if (!/^\d{6}$/.test(code)) {
+      errorEl.textContent = "请输入 6 位邮箱验证码";
       return;
     }
 
@@ -561,42 +691,51 @@ document.addEventListener("keydown", function (e) {
         body: JSON.stringify({
           username: username,
           account: account,
-          email: email || null,
+          email: email,
+          code: code,
           password: password,
           avatar: avatarData
         })
       });
 
+      // 注册成功后自动登录
+      let autoLoggedIn = false;
+
+      try {
+        const loginData = await apiRequest("/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            account: account,
+            password: password
+          })
+        });
+
+        Auth.set(loginData.token, loginData.user);
+        autoLoggedIn = true;
+
+      } catch (loginError) {
+        console.error("自动登录失败：", loginError);
+      }
+
       if (successEl && successText) {
         form.style.display = "none";
         successEl.style.display = "block";
-        successText.textContent = "注册成功，请登录";
+
+        successText.textContent = autoLoggedIn
+          ? "注册成功，已自动登录"
+          : "注册成功，请用账号 " + data.user.account + " 登录";
       }
       form.reset();
 
-      setTimeout(function () {
-        if (!modal.classList.contains("active")) return;
+      setTimeout(closeModal, 2200);
 
-        if (window.openLoginModal) {
-          window.openLoginModal();
-
-          const loginAccount = document.getElementById("loginAccount");
-          const loginPassword = document.getElementById("loginPassword");
-          if (loginAccount) loginAccount.value = account;
-          if (loginPassword) {
-            setTimeout(function () {
-              loginPassword.focus();
-            }, 200);
-          }
-        } else {
-          closeModal();
-        }
-      }, 1500);
     } catch (error) {
-      errorEl.textContent = error.message || "网络连接失败，请稍后重试";
+      errorEl.textContent = error.message || "注册失败，请稍后重试";
+
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "注册，成为 CZer";
     }
   });
 })();
+
